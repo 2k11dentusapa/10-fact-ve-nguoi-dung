@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>10 Fact về người dùng</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    ul {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    li {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+<h1>🔍 10 Fact về người dùng</h1>
+<ul>
+  <li id="fact1"></li>
+  <li id="fact2"></li>
+  <li id="fact3"></li>
+  <li id="fact4"></li>
+  <li id="fact5"></li>
+  <li id="fact6"></li>
+  <li id="fact7"></li>
+  <li id="fact8"></li>
+  <li id="fact9"></li>
+  <li id="fact10"></li>
+</ul>
+
+<script>
+  document.getElementById("fact1").innerText =
+    "Thiết bị / Hệ điều hành: " + navigator.platform;
+  document.getElementById("fact2").innerText =
+    "Trình duyệt: " + navigator.userAgent;
+  document.getElementById("fact3").innerText =
+    "Ngôn ngữ: " + navigator.language;
+  document.getElementById("fact4").innerText =
+    "Độ phân giải màn hình: " +
+    screen.width + " x " + screen.height;
+  document.getElementById("fact6").innerText =
+    "Số lõi CPU (ước lượng): " +
+    (navigator.hardwareConcurrency || "Không xác định");
+  document.getElementById("fact7").innerText =
+    "RAM (ước lượng): " +
+    (navigator.deviceMemory
+      ? navigator.deviceMemory + " GB"
+      : "Không hỗ trợ");
+  document.getElementById("fact8").innerText =
+    "Múi giờ: " +
+    Intl.DateTimeFormat().resolvedOptions().timeZone;
+  document.getElementById("fact10").innerText =
+    "Thời gian hiện tại: " +
+    new Date().toLocaleString();
+  function updateNetworkStatus() {
+    document.getElementById("fact5").innerText =
+      "Trạng thái mạng: " +
+      (navigator.onLine ? "Online" : "Offline");
+  }
+  updateNetworkStatus();
+
+  let batteryObj = null;
+  function updateBatteryStatus() {
+    if (!batteryObj) return;
+    document.getElementById("fact9").innerText =
+      "Pin: " +
+      Math.round(batteryObj.level * 100) + "% - " +
+      (batteryObj.charging ? "Đang sạc" : "Không sạc");
+  }
+  if (navigator.getBattery) {
+    navigator.getBattery().then(battery => {
+      batteryObj = battery;
+      updateBatteryStatus();
+    });
+  } else {
+    document.getElementById("fact9").innerText =
+      "Pin: Trình duyệt không hỗ trợ";
+  }
+  window.addEventListener("online", updateNetworkStatus);
+  window.addEventListener("offline", updateNetworkStatus);
+  if (navigator.getBattery) {
+    navigator.getBattery().then(battery => {
+      battery.addEventListener("levelchange", updateBatteryStatus);
+      battery.addEventListener("chargingchange", updateBatteryStatus);
+    });
+  }
+</script>
+</body>
+</html>
